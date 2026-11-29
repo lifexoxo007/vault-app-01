@@ -1,1 +1,73 @@
-<h1>Coming Soon</h1>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ExamFlow — Smart Spaced-Repetition Planner</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="badge">Smart Revision Engine</span>
+      <h1>ExamFlow</h1>
+      <p class="subtitle">Prioritize chapters by exam proximity & mastery level.</p>
+    </header>
+
+    <section class="stats-bar">
+      <div class="stat-card">
+        <span class="stat-label">Next Exam In</span>
+        <strong id="next-exam-days">—</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Chapters Queued</span>
+        <strong id="total-chapters">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Mastered</span>
+        <strong id="mastered-count">0%</strong>
+      </div>
+    </section>
+
+    <section class="card form-card">
+      <h2>Add Topic to Queue</h2>
+      <form id="topic-form">
+        <div class="grid-inputs">
+          <div class="input-group">
+            <label for="subject">Subject</label>
+            <input type="text" id="subject" placeholder="e.g., Biology" required />
+          </div>
+          <div class="input-group">
+            <label for="chapter">Chapter / Topic</label>
+            <input type="text" id="chapter" placeholder="e.g., Cell Cycle & Division" required />
+          </div>
+          <div class="input-group">
+            <label for="exam-date">Exam Date</label>
+            <input type="date" id="exam-date" required />
+          </div>
+          <div class="input-group">
+            <label for="confidence">Current Confidence</label>
+            <select id="confidence">
+              <option value="low">Low (Need full study)</option>
+              <option value="medium" selected>Medium (Need revision)</option>
+              <option value="high">High (Quick review only)</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="btn-primary">+ Add to Priority Queue</button>
+      </form>
+    </section>
+
+    <section class="queue-section">
+      <div class="queue-header">
+        <h2>Today's Priority Queue</h2>
+        <button id="clear-all" class="btn-ghost">Reset All</button>
+      </div>
+      <div id="queue-list" class="queue-list"></div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
